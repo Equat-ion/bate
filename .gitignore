@@ -14,7 +14,9 @@ env/
 # PyInstaller
 build/
 dist/
-*.spec
+# Keep packaging spec file but ignore auto-generated ones
+main.spec
+text-editor-temp.spec
 
 # Package files
 *.tar.gz
