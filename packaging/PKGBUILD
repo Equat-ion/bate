@@ -1,0 +1,45 @@
+# Maintainer: Your Name <your.email@example.com>
+pkgname=bate
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Basic Ahh Text Editor - A simple text editor with file operations"
+arch=('x86_64')
+url="https://github.com/yourusername/bate"
+license=('MIT')
+depends=('glibc' 'zenity')
+makedepends=('python' 'python-pyinstaller')
+source=("${pkgname}-${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/$pkgname-$pkgver"
+    
+    # Create virtual environment
+    python -m venv .venv
+    source .venv/bin/activate
+    
+    # Install dependencies
+    pip install pyinstaller
+    
+    # Build the application
+    pyinstaller packaging/text-editor.spec
+}
+
+package() {
+    cd "$srcdir/$pkgname-$pkgver"
+    
+    # Install the binary
+    install -Dm755 "dist/bate" "$pkgdir/usr/bin/bate"
+    
+    # Install the desktop file
+    install -Dm644 "packaging/bate.desktop" "$pkgdir/usr/share/applications/bate.desktop"
+    
+    # Install the icon
+    install -Dm644 "assets/bate-logo.png" "$pkgdir/usr/share/icons/hicolor/128x128/apps/bate.png"
+    
+    # Create symlinks for different icon sizes if needed
+    install -dm755 "$pkgdir/usr/share/icons/hicolor/48x48/apps/"
+    install -dm755 "$pkgdir/usr/share/icons/hicolor/64x64/apps/"
+    ln -s "../128x128/apps/bate.png" "$pkgdir/usr/share/icons/hicolor/48x48/apps/bate.png"
+    ln -s "../128x128/apps/bate.png" "$pkgdir/usr/share/icons/hicolor/64x64/apps/bate.png"
+}

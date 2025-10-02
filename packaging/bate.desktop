@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Bate
+GenericName=Text Editor
+Comment=Basic Ahh Text Editor - A simple text editor with file operations
+Exec=bate
+Icon=bate
+Terminal=false
+StartupNotify=true
+Categories=Office;TextEditor;Utility;
+MimeType=text/plain;text/x-python;application/x-shellscript;
+Keywords=text;editor;notepad;
+StartupWMClass=bate
